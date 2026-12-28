@@ -5,7 +5,7 @@ import react from '@vitejs/plugin-react'
 export default defineConfig({
   plugins: [react()],
   // Base path for GitHub Pages deployment
-  base: '/eu_salaries_gross_to_net/',
+  base: '/eu-salaries-gross-to-net/',
   build: {
     // Disable source maps in production to prevent 404 errors
     sourcemap: false
