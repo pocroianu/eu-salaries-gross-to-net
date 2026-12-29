@@ -1,7 +1,7 @@
 import {
   AnimatedNumber, Badge, BreakdownBar, BreakdownList, BreakdownRow, Button,
   Card, CardContent, CardFooter, CardHeader, EmptyState, Separator,
-} from '@pocroianu/ui'
+} from '@pocroianu/blood-ui/preact'
 import { money, percent } from '../utils/explorer'
 import Icon from './Icon'
 

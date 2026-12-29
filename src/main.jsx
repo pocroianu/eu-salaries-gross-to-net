@@ -1,13 +1,14 @@
-import React from 'react'
-import ReactDOM from 'react-dom/client'
-import { ThemeProvider } from '@pocroianu/ui'
-import '@pocroianu/ui/styles.css'
+import Preact from 'preact/compat'
+import { render } from 'preact'
+import { ThemeProvider } from '@pocroianu/blood-ui/preact'
+import '@pocroianu/blood-ui/styles.css'
 import './index.css'
 import App from './App.jsx'
-ReactDOM.createRoot(document.getElementById('root')).render(
-  <React.StrictMode>
+render(
+  <Preact.StrictMode>
     <ThemeProvider storageKey="eu-salaries-theme">
       <App />
     </ThemeProvider>
-  </React.StrictMode>,
+  </Preact.StrictMode>,
+  document.getElementById('root'),
 )

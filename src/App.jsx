@@ -1,8 +1,8 @@
-import { useRef, useState } from 'react'
+import { useRef, useState } from 'preact/compat'
 import {
   AnimatedNumber, AppShell, Button, Footer, Header, MetricStrip, StatCard,
   Tabs, TabsContent, TabsList, TabsTrigger, ThemeToggle,
-} from '@pocroianu/ui'
+} from '@pocroianu/blood-ui/preact'
 import SalaryInput from './components/SalaryInput'
 import SalaryBreakdown from './components/SalaryBreakdown'
 import EuropeanMap from './components/EuropeanMap'

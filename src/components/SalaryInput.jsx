@@ -1,4 +1,4 @@
-import { NumberSliderInput, Tooltip } from '@pocroianu/ui'
+import { NumberSliderInput, Tooltip } from '@pocroianu/blood-ui/preact'
 import { presets } from '../utils/explorer'
 
 export default function SalaryInput({ gross, onChange }) {

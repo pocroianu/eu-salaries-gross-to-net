@@ -1,4 +1,4 @@
-import { Button, Card, CardTitle, EmptyState, SegmentedControl, Switch } from '@pocroianu/ui'
+import { Button, Card, CardTitle, EmptyState, SegmentedControl, Switch } from '@pocroianu/blood-ui/preact'
 import { metrics, percent, money } from '../utils/explorer'
 import Icon from './Icon'
 

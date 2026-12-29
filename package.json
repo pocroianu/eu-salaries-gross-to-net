@@ -9,15 +9,12 @@
     "preview": "vite preview"
   },
   "dependencies": {
-    "@pocroianu/ui": "git+https://github.com/pocroianu/ui.git#36e1d34af96fe2c570aa482b79c29f77a14c3fbe",
     "d3": "^7.8.5",
-    "react": "^18.2.0",
-    "react-dom": "^18.2.0",
-    "react-simple-maps": "^3.0.0",
-    "recharts": "^2.7.2"
+    "@pocroianu/blood-ui": "git+https://github.com/pocroianu/blood-ui.git#249c44341af3568fff0321b7e44d35acfe86630d",
+    "preact": "^10.26.0",
+    "topojson-client": "^3.1.0"
   },
   "devDependencies": {
-    "@vitejs/plugin-react": "^4.7.0",
     "vite": "^6.4.6"
   }
 }

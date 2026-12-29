@@ -1,11 +1,13 @@
-import { useEffect, useState } from 'react'
-import { ComposableMap, Geographies, Graticule } from 'react-simple-maps'
-import { scaleLinear } from 'd3'
+import { useEffect, useState } from 'preact/compat'
+import { feature } from 'topojson-client'
+import { geoAzimuthalEqualArea, geoGraticule10, geoPath, scaleLinear } from 'd3'
 import { money, percent } from '../utils/explorer'
-import { Card, CardAction, CardHeader, CardTitle, SegmentedControl } from '@pocroianu/ui'
+import { Card, CardAction, CardHeader, CardTitle, SegmentedControl } from '@pocroianu/blood-ui/preact'
 import './EuropeanMap.css'
 
 const geography = import.meta.env.BASE_URL + 'data/europe.topojson'
+const path = geoPath(geoAzimuthalEqualArea().rotate([-12,-52,0]).translate([360,260]).scale(810))
+const grid = path(geoGraticule10())
 const scale = scaleLinear().domain([55, 95]).range([12, 100]).clamp(true)
 const shade = share => 'color-mix(in oklab, var(--pui-series-0) ' + scale(share) + '%, var(--pui-paper))'
 const ticks = [55, 65, 75, 85, 95]
@@ -28,6 +30,17 @@ export default function EuropeanMap({ rows, country, average, inspect, mode, set
     update()
     media.addEventListener('change', update)
     return () => media.removeEventListener('change', update)
+  }, [])
+  const [geographies, setGeographies] = useState([])
+  useEffect(() => {
+    const controller = new AbortController()
+    fetch(geography, { signal: controller.signal })
+      .then(response => response.json())
+      .then(data => setGeographies(feature(data, data.objects.europe).features.map(geo => ({
+        properties: geo.properties, svgPath: path(geo),
+      }))))
+      .catch(error => { if (!controller.signal.aborted) console.error(error) })
+    return () => controller.abort()
   }, [])
   const amounts = mode === 'amounts'
   const [tip, setTip] = useState(null)
@@ -54,14 +67,11 @@ export default function EuropeanMap({ rows, country, average, inspect, mode, set
       </CardAction>
     </CardHeader>
     <div className="canvas">
-      <ComposableMap viewBox={compact ? "90 0 550 520" : "0 0 720 520"} width={720} height={520} projection="geoAzimuthalEqualArea"
-        projectionConfig={{ rotate: [-12, -52, 0], scale: 810 }} aria-label="European countries by take-home share">
-        <Graticule stroke="var(--grid)" strokeWidth={0.7} />
-        <Geographies geography={geography}>
-          {({ geographies }) => <>
+      <svg viewBox={compact ? "90 0 550 520" : "0 0 720 520"} aria-label="European countries by take-home share">
+        <path d={grid} fill="none" stroke="var(--grid)" strokeWidth={0.7} />
             {geographies.map(geo => {
               const row = byName[geo.properties.NAME]
-              return <path key={geo.rsmKey} d={geo.svgPath} className={row ? 'region' : ''}
+              return <path key={geo.properties.NAME} d={geo.svgPath} className={row ? 'region' : ''}
                 fill={row?.keep == null ? 'var(--land)' : shade(row.keep)}
                 stroke="var(--sea)" strokeWidth={1.2}
                 {...(row && interactions(row))} />
@@ -69,8 +79,7 @@ export default function EuropeanMap({ rows, country, average, inspect, mode, set
             {[country, hovered].map((row, i) => row && <path key={i} pointerEvents="none"
               d={geographies.find(g => g.properties.NAME === row.name)?.svgPath}
               fill="none" stroke={i ? 'var(--pui-warning)' : 'var(--pui-ink)'} strokeWidth={i ? 2 : 3} />)}
-          </>}
-        </Geographies>
+
         {rows.map(row => {
           const [x, y, dx = 0, dy = 0] = labels[row.code]
           const active = row === country || row === hovered
@@ -93,7 +102,7 @@ export default function EuropeanMap({ rows, country, average, inspect, mode, set
             </g>
           </g>
         })}
-      </ComposableMap>
+      </svg>
     </div>
     <div className="legend">
       <div><div className="gradient" style={{ background: 'linear-gradient(90deg,' + ticks.map(shade).join(',') + ')' }} />

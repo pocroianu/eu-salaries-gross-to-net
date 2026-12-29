@@ -29,8 +29,8 @@ The project includes several types of visualizations:
 ## Technical Details
 
 - Built with Vite for optimal performance
-- React for component-based UI
-- D3.js and react-simple-maps for the interactive European map
+- Blood UI with Preact for component-based UI
+- D3.js and TopoJSON for the interactive European map
 - Recharts for responsive and interactive charts
 
 ## Getting Started
