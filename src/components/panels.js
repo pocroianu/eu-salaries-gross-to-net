@@ -1,4 +1,5 @@
 import { scale } from '@pocroianu/blood-ui'
+import { bindBreakdown, setMeter } from '@pocroianu/ui/dom'
 import { countries, money, percent, presets } from '../utils/explorer'
 
 function clone(id) {
@@ -17,32 +18,8 @@ export function createDetail(root, label, onChange, compare) {
   if (compare) compareButton.onclick = compare
   else compareButton.remove()
   root.append(card)
-  const legends = [...card.querySelectorAll('.pui-legend')]
-  const bars = [...card.querySelectorAll('.pui-track-segment')]
   const chart = $('.pui-chart')
-  let active = null
-  function highlight(index) {
-    active = index
-    const current = legends[index]
-    $('.pui-readout-name').textContent = current?.querySelector('.pui-legend-name').textContent ?? 'Total'
-    $('.pui-readout-figures strong').textContent =
-      current?.querySelector('strong').textContent ?? $('.pui-row-value').textContent
-    $('.pui-readout-share').textContent = current?.querySelector('.pui-legend-share').textContent ?? '100%'
-    legends.forEach((button, i) => {
-      button.dataset.active = i === index
-      button.setAttribute('aria-pressed', i === index)
-      bars[i].style.opacity = index == null || i === index ? '1' : '0.4'
-    })
-  }
-  chart.onmouseleave = () => highlight(null)
-  legends.forEach((button, i) => {
-    button.onfocus = button.onmouseenter = bars[i].onmouseenter = () => highlight(i)
-    button.onblur = () => highlight(null)
-    button.onclick = () => highlight(active === i ? null : i)
-    button.onkeydown = (e) => {
-      if (e.key === 'Escape') highlight(null)
-    }
-  })
+  const breakdown = bindBreakdown(chart)
   return ({ name, code, gross, net, keep, tax, source }, average) => {
     card.setAttribute('aria-label', name + ' breakdown')
     select.value = name
@@ -58,7 +35,8 @@ export function createDetail(root, label, onChange, compare) {
       return
     }
     const gap = Math.round(net - average)
-    $('.net .pui-nums').textContent = money(net)
+    $('.net').style.setProperty('--pui-share', keep / 100)
+    $('.pui-result-value').textContent = money(net)
     $('.gap').textContent =
       gap === 0
         ? 'At the EU average'
@@ -67,14 +45,17 @@ export function createDetail(root, label, onChange, compare) {
     $('.pui-row-value').textContent = money(gross)
     $('.pui-row-subtotal dd').textContent = percent(tax)
     const width = scale(Math.round(keep * 1000), 100000)
-    legends.forEach((button, i) => {
-      button.querySelector('strong').textContent = money(i ? gross - net : net)
-      button.querySelector('.pui-legend-share').textContent = percent(
-        i ? ((gross - net) / gross) * 100 : keep,
-      )
-      bars[i].style.flex = String(i ? 10000 - width : width)
+    breakdown.update({
+      total: { value: money(gross) },
+      items: [
+        { value: money(net), share: percent(keep), weight: width },
+        {
+          value: money(gross - net),
+          share: percent(((gross - net) / gross) * 100),
+          weight: 10000 - width,
+        },
+      ],
     })
-    highlight(active)
   }
 }
 
@@ -104,7 +85,7 @@ export function createRankings(inspect) {
         const cells = button.children
         cells[0].textContent = row[metric] == null ? '\u2013' : i + 1
         cells[1].textContent = name
-        cells[2].firstElementChild.style.transform = 'scaleX(' + (keep ?? 0) / 100 + ')'
+        setMeter(cells[2], keep ?? 0)
         cells[3].textContent = money(gross)
         cells[4].textContent = money(net)
         cells[5].textContent = percent(tax)

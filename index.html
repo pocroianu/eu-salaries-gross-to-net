@@ -8,7 +8,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,600&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap"
+      href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&amp;display=swap"
       rel="stylesheet"
     />
     <title>EU Salaries: Gross to Net Visualization</title>
@@ -47,6 +47,7 @@
                     role="radio"
                     aria-checked="false"
                     data-active="false"
+                    data-mode="light"
                     class="pui-theme-option"
                   >
                     <span class="pui-theme-label">Light</span>
@@ -56,6 +57,7 @@
                     role="radio"
                     aria-checked="false"
                     data-active="false"
+                    data-mode="dark"
                     class="pui-theme-option"
                   >
                     <span class="pui-theme-label">Dark</span>
@@ -65,6 +67,7 @@
                     role="radio"
                     aria-checked="true"
                     data-active="true"
+                    data-mode="system"
                     class="pui-theme-option"
                   >
                     <span aria-hidden="true" class="pui-theme-pill"></span>
@@ -371,16 +374,11 @@
               </p>
             </div>
             <div class="pui-card-content">
-              <div class="net">
-                Monthly net pay
-                <span class="pui-nums"></span>
-                <span class="gap"></span>
+              <div class="pui-result net">
+                <span class="pui-result-label">Monthly net pay</span>
+                <strong class="pui-result-value pui-nums"></strong>
+                <span class="pui-result-context gap"></span>
               </div>
-              <div
-                role="separator"
-                aria-orientation="horizontal"
-                class="pui-separator pui-separator-horizontal"
-              ></div>
               <div role="group" class="pui-chart">
                 <div aria-live="polite" class="pui-chart-readout pui-nums">
                   <span class="pui-readout-name">Total</span>
@@ -460,7 +458,7 @@
           <button aria-pressed="false" class="rank">
             <span></span>
             <strong></strong>
-            <span class="bar"><span></span></span>
+            <span class="pui-meter" data-size="sm"><span class="pui-meter-track"><span class="pui-meter-fill"></span></span></span>
             <span></span>
             <b></b>
             <span></span>

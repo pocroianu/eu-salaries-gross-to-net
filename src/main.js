@@ -1,5 +1,6 @@
 import { snap, scale, switchControl } from '@pocroianu/blood-ui'
-import '@pocroianu/blood-ui/styles.css'
+import { bindSegments, bindTabs, bindTheme, bindTooltip } from '@pocroianu/ui/dom'
+import '@pocroianu/ui/styles.css'
 import './index.css'
 import './App.css'
 import { countries, money, percent, presets } from './utils/explorer'
@@ -123,73 +124,20 @@ salary.onblur = () => {
   setSalary(raw ? Number(raw) : state.gross)
 }
 
-const tabs = all('[role=tab]')
+const tabs = bindTabs($('[role=tablist]'), (id) => show(id.slice(4)))
 function show(view) {
   if (view === 'compare' && state.selected === state.other)
     state.other = state.selected === 'France' ? 'Germany' : 'France'
   state.view = view
-  for (const tab of tabs) {
-    const active = tab.id === 'tab-' + view
-    tab.tabIndex = active ? 0 : -1
-    tab.setAttribute('aria-selected', active)
-    tab.dataset.state = active ? 'active' : 'inactive'
-    document.getElementById(tab.getAttribute('aria-controls')).hidden = !active
-    if (active) tab.prepend($('.pui-tab-indicator'))
-  }
+  tabs.select('tab-' + view)
   render()
 }
-function roving(buttons, activate) {
-  buttons.forEach((button, i) => {
-    button.onclick = () => activate(button)
-    button.onkeydown = (e) => {
-      const index = {
-        ArrowLeft: i - 1,
-        ArrowRight: i + 1,
-        ArrowUp: i - 1,
-        ArrowDown: i + 1,
-        Home: 0,
-        End: buttons.length - 1,
-      }[e.key]
-      if (index == null) return
-      e.preventDefault()
-      const next = buttons.at(index % buttons.length)
-      activate(next)
-      next.focus()
-    }
-  })
-}
-roving(tabs, (b) => show(b.id.slice(4)))
-const themes = all('.pui-theme-option')
-function theme(mode) {
-  $('.pui-root').dataset.theme = mode
-  themes.forEach((button, i) => {
-    const active = ['light', 'dark', 'system'][i] === mode
-    button.setAttribute('aria-checked', active)
-    button.dataset.active = active
-    button.tabIndex = active ? 0 : -1
-    if (active) button.prepend($('.pui-theme-pill'))
-  })
-}
-const key = 'eu-salaries-theme'
-let saved
-try {
-  saved = localStorage.getItem(key)
-} catch {}
-theme(['light', 'dark'].includes(saved) ? saved : 'system')
-roving(themes, (button) => {
-  const mode = button.textContent.trim().toLowerCase()
-  theme(mode)
-  try {
-    localStorage.setItem(key, mode)
-  } catch {}
-})
+bindTheme($('.pui-root'), { storageKey: 'eu-salaries-theme' })
 for (const group of all('.pui-segments')) {
-  group.onchange = ({ target }) => {
-    for (const option of group.querySelectorAll('input')) option.parentElement.dataset.active = option.checked
-    target.after(group.querySelector('.pui-segment-pill'))
-    state[target.name] = target.value
+  bindSegments(group, (value, input) => {
+    state[input.name] = value
     render()
-  }
+  })
 }
 $('.search input').oninput = (e) => {
   state.query = e.target.value
@@ -206,10 +154,5 @@ $('.tools .pui-btn').onclick = (e) => {
 }
 $('.pui-header-actions button').onclick = () => $('dialog').showModal()
 $('dialog button').onclick = () => $('dialog').close()
-const hint = $('.pui-tip-trigger')
-hint.onmouseenter = hint.onfocus = () => ($('#help').hidden = false)
-hint.onmouseleave = hint.onblur = () => ($('#help').hidden = true)
-hint.onkeydown = (e) => {
-  if (e.key === 'Escape') $('#help').hidden = true
-}
+bindTooltip($('.pui-tip-trigger'), $('#help'))
 setSalary(2000)

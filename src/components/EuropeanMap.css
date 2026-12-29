@@ -1,6 +1,7 @@
 /* Hallmark | European atlas | Sequential take-home scale */
 /* Keep neutral land distinct from the lowest observed share. */
-:root {
+/* Resolve on the themed root so the map follows a manual theme choice. */
+.pui-root {
   --sea: var(--pui-paper-hover);
   --land: var(--pui-line);
   --grid: var(--pui-soft);

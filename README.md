@@ -9,7 +9,7 @@ The figures describe a single 30-year-old with no children living in the capital
 ## Architecture
 
 - Blood computes the interpolation numerator in integer cents. The browser divides by the interval and converts to euros, preserving fractional cents until display.
-- Native HTML and JavaScript handle events and update the DOM. Blood UI supplies styles, input snapping, the EU filter switch and proportional bar scaling.
+- Native HTML and JavaScript handle events and update the DOM. [Pocroianu UI](https://github.com/pocroianu/ui) supplies the styles and the framework-free tab, theme, segment, tooltip, breakdown and meter behavior. Blood UI supplies input snapping, the EU filter switch and proportional bar scaling.
 - D3 and TopoJSON project the country outlines once. Changing salary updates labels and colors in place.
 - Vite bundles static assets. The committed blood/core.js runs under the site's script policy without WebAssembly compilation in the browser.
 
