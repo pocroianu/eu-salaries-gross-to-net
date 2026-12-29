@@ -56,5 +56,35 @@ await withBrowser(async (open) => {
   }
   await p.reload()
   assert.equal(await p.locator('.pui-root').getAttribute('data-theme'), 'dark')
+
+  // Reads the engraving on the frame after a key press.
+  const engraving = (page) =>
+    page.evaluate(
+      () =>
+        new Promise((done) =>
+          requestAnimationFrame(() => {
+            const panel = document.querySelector('.net')
+            const { rotate } = getComputedStyle(panel, '::after')
+            done({ rotate, expected: Number(panel.style.getPropertyValue('--pui-share')) * 60 })
+          }),
+        ),
+    )
+  for (const colorScheme of ['light', 'dark']) {
+    const touch = await open('dist', { colorScheme, hasTouch: true, viewport: { width: 390, height: 844 } })
+    await touch.locator('input[type=range]').focus()
+    for (const key of ['End', 'Home']) {
+      await touch.keyboard.press(key)
+      const { rotate, expected } = await engraving(touch)
+      assert.ok(expected > 0 && Math.abs(parseFloat(rotate) - expected) < 0.1, 'Engraving lags at ' + rotate)
+    }
+    const slice = touch.locator('#detail .pui-legend').last()
+    for (const pressed of ['true', 'false']) {
+      await slice.tap()
+      assert.equal(await slice.getAttribute('aria-pressed'), pressed)
+    }
+    await touch.close()
+  }
+  const still = await open('dist', { reducedMotion: 'reduce' })
+  assert.equal((await engraving(still)).rotate, 'none')
   console.log('PASS')
 })

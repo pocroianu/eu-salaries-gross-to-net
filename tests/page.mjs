@@ -13,8 +13,8 @@ async function run(test, name) {
   const browser = await (name === 'chrome' ? chromium.launch({ channel: 'chrome' }) : { firefox, webkit }[name].launch())
   try {
     console.log(name, browser.version())
-    await test(async (dir) => {
-      const page = await browser.newPage()
+    await test(async (dir, options) => {
+      const page = await browser.newPage(options)
       page.setDefaultTimeout(5000)
       await page.route('**/*', (route) => {
         const url = route.request().url()
