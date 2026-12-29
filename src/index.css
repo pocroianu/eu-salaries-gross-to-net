@@ -1,65 +1,68 @@
 :root {
-  font-family: Inter, system-ui, Avenir, Helvetica, Arial, sans-serif;
-  line-height: 1.5;
-  font-weight: 400;
-
-  color-scheme: light dark;
-  color: rgba(255, 255, 255, 0.87);
-  background-color: #242424;
-
-  font-synthesis: none;
-  text-rendering: optimizeLegibility;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+  color-scheme: dark;
+  --bg: #0a1019;
+  --panel: #111b28;
+  --control: #192636;
+  --border: #293648;
+  --ink: #f2f6fb;
+  --muted: #a1b0c3;
+  --mint: #61e3c2;
+  --purple: #ab9aff;
+  --sea: #0e1926;
+  --land: #304054;
+  --grid: #243245;
+  --outline: #f6f7ff;
+  --tint: #153334;
+  font: 15px/1.5 "Inter", "Segoe UI", system-ui, sans-serif;
+  font-variant-numeric: tabular-nums;
+  background: var(--bg);
+  color: var(--ink);
+  scroll-behavior: smooth;
 }
-
-* {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
+:root[data-theme="light"] {
+  color-scheme: light;
+  --bg: #f3f6f9;
+  --panel: #fff;
+  --control: #eef2f6;
+  --border: #d7dfe7;
+  --ink: #102237;
+  --muted: #546478;
+  --mint: #087c69;
+  --purple: #7154cb;
+  --sea: #f2f7fc;
+  --land: #cfdae6;
+  --grid: #d9e3ed;
+  --outline: #071930;
+  --tint: #def6ef;
 }
-
-body {
-  margin: 0;
-  display: flex;
-  place-items: center;
-  min-width: 320px;
-  min-height: 100vh;
+* { box-sizing: border-box }
+body, h1, h2, p { margin: 0 }
+h1 { font-size: clamp(32px, 3.4vw, 52px); letter-spacing: -.05em; line-height: 1.13; font-weight: 650 }
+h1 em { font-family: Georgia, serif; color: var(--mint); font-weight: 400; letter-spacing: -.04em }
+h2 { font-size: 19px; font-weight: 620; letter-spacing: -.025em }
+p, small, footer { color: var(--muted) }
+p { line-height: 1.65 }
+small { font-size: 13px }
+button, select, input, a {
+  font: inherit; color: inherit; border: 1px solid var(--border);
+  background: transparent; padding: 0 13px; border-radius: 8px;
+  min-height: 38px; font-size: 13px; font-weight: 550;
 }
-
-h1 {
-  font-size: 2.2em;
-  line-height: 1.1;
-  margin-bottom: 0.5em;
+button, a, select { cursor: pointer; transition: background .16s, color .16s }
+button, a, .segments, .mast, .intro, .tools, .country, .line, .maphead, h2, .stat small, .search {
+  display: flex; align-items: center; gap: 9px;
 }
-
-button {
-  border-radius: 8px;
-  border: 1px solid transparent;
-  padding: 0.6em 1.2em;
-  font-size: 1em;
-  font-weight: 500;
-  font-family: inherit;
-  background-color: #1a1a1a;
-  cursor: pointer;
-  transition: border-color 0.25s;
-}
-
-button:hover {
-  border-color: #646cff;
-}
-
-button:focus,
-button:focus-visible {
-  outline: 4px auto -webkit-focus-ring-color;
-}
-
-@media (prefers-color-scheme: light) {
-  :root {
-    color: #213547;
-    background-color: #ffffff;
-  }
-  button {
-    background-color: #f9f9f9;
-  }
+button, a { justify-content: center }
+button:hover, a:hover, select:hover { background: var(--control) }
+button[aria-pressed="true"] { color: var(--mint); background: var(--tint) }
+select { min-width: 0; padding-right: 6px }
+option { background: var(--panel); color: var(--ink) }
+:focus-visible { outline: 3px solid var(--mint); outline-offset: 2px }
+.square { width: 38px; padding: 0 }
+.segments { border: 1px solid var(--border); padding: 4px; background: var(--bg); border-radius: 11px; gap: 3px }
+.segments button { flex: 1; border: none; min-height: 31px; white-space: nowrap; color: var(--muted); border-radius: 7px }
+.segments button[aria-pressed=true] { background: var(--control); color: var(--ink); box-shadow: 0 1px 3px #0002 }
+@media (prefers-reduced-motion: reduce) {
+  :root { scroll-behavior: auto }
+  *, *::before, *::after { transition: none !important; animation: none !important }
 }
