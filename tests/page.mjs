@@ -1,12 +1,18 @@
-import { chromium } from 'playwright-core'
+import { chromium, firefox, webkit } from 'playwright-core'
 import { existsSync } from 'node:fs'
 import { join } from 'node:path'
 
 const base = 'https://localhost/eu-salaries-gross-to-net/'
 export async function withBrowser(test) {
-  const browser = await chromium.launch({ channel: 'chrome' })
+  for (const name of (process.env.BROWSERS || 'chrome').split(',')) {
+    await run(test, name)
+  }
+}
+
+async function run(test, name) {
+  const browser = await (name === 'chrome' ? chromium.launch({ channel: 'chrome' }) : { firefox, webkit }[name].launch())
   try {
-    console.log('Chrome', browser.version())
+    console.log(name, browser.version())
     await test(async (dir) => {
       const page = await browser.newPage()
       page.setDefaultTimeout(5000)

@@ -5,6 +5,8 @@ await withBrowser(async (open) => {
   const click = (t) => p.getByText(t, { exact: true }).first().click()
   const text = (s) => p.locator(s).first().innerText()
   await p.waitForSelector('path.region')
+  assert.equal(await p.locator('.canvas path[d="null"]').count(), 0)
+  assert.equal(await p.locator('.marker').count(), 30)
   assert.equal(await text('.pui-stat-value'), '\u20ac1,514')
   await p.locator('.marker[aria-label^="Germany"]').hover()
   assert.match(await text('.tip'), /Germany/)

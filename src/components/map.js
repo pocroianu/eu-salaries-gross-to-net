@@ -155,7 +155,10 @@ export function createMap(inspect) {
     const data = await response.json()
     for (const geo of feature(data, data.objects.europe).features) {
       const name = geo.properties.NAME
-      const region = svg(land, 'path', { d: path(geo) })
+      // Tiny polygons such as Vatican City can collapse during quantization.
+      const d = path(geo)
+      if (!d) continue
+      const region = svg(land, 'path', { d })
       if (rows.has(name)) {
         region.classList.add('region')
         bind(region, name)
