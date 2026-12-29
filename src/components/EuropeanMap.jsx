@@ -2,12 +2,13 @@ import { useEffect, useState } from 'react'
 import { ComposableMap, Geographies, Graticule } from 'react-simple-maps'
 import { scaleLinear } from 'd3'
 import { money, percent } from '../utils/explorer'
-import Icon from './Icon'
+import { Card, CardAction, CardHeader, CardTitle, SegmentedControl } from '@pocroianu/ui'
 import './EuropeanMap.css'
 
 const geography = import.meta.env.BASE_URL + 'data/europe.topojson'
-const colors = ['#6349a8', '#536cd1', '#338fc1', '#20b7ac', '#8aecc2']
-const scale = scaleLinear().domain([55, 65, 75, 85, 95]).range(colors).clamp(true)
+const scale = scaleLinear().domain([55, 95]).range([12, 100]).clamp(true)
+const shade = share => 'color-mix(in oklab, var(--pui-series-0) ' + scale(share) + '%, var(--pui-paper))'
+const ticks = [55, 65, 75, 85, 95]
 // Projected label anchors and optional offsets for close neighbours.
 const labels = {
   AT: [375, 322, -8, -4], BE: [294, 276, -37, 1], BG: [497, 378], HR: [405, 354, 10, 17],
@@ -16,10 +17,10 @@ const labels = {
   IS: [182, 38], IE: [192, 220, -17, 0], IT: [366, 398], LV: [459, 182],
   LT: [455, 205], LU: [306, 289, -8, 14], MT: [388, 486, 0, 15], NL: [305, 254, -14, -4],
   PL: [425, 255], PT: [144, 405, -21, 0], RO: [493, 336], SK: [431, 303, 11, -7],
-  SI: [388, 343, -12, 5], ES: [201, 410], SE: [388, 115], CH: [324, 333, -6, 8], GB: [238, 219],
+  SI: [388, 343, -12, 5], ES: [201, 410], SE: [388, 115], CH: [324, 333, -3, 8], GB: [238, 219],
 }
 
-export default function EuropeanMap({ rows, country, average, inspect }) {
+export default function EuropeanMap({ rows, country, average, inspect, mode, setMode }) {
   const [compact, setCompact] = useState(false)
   useEffect(() => {
     const media = window.matchMedia('(max-width: 640px)')
@@ -28,7 +29,7 @@ export default function EuropeanMap({ rows, country, average, inspect }) {
     media.addEventListener('change', update)
     return () => media.removeEventListener('change', update)
   }, [])
-  const [amounts, setAmounts] = useState(false)
+  const amounts = mode === 'amounts'
   const [tip, setTip] = useState(null)
   const byName = Object.fromEntries(rows.map(row => [row.name, row]))
   const hovered = byName[tip?.name]
@@ -44,14 +45,14 @@ export default function EuropeanMap({ rows, country, average, inspect }) {
     }
   }
 
-  return <section className="panel atlas" aria-label="Interactive map">
-    <div className="maphead">
-      <h2><Icon name="map" />Take-home share</h2>
-      <div className="segments">
-        <button aria-pressed={!amounts} onClick={() => setAmounts(false)}>Codes</button>
-        <button aria-pressed={amounts} onClick={() => setAmounts(true)}>Net pay</button>
-      </div>
-    </div>
+  return <Card className="atlas" aria-label="Interactive map">
+    <CardHeader>
+      <CardTitle>Take-home share</CardTitle>
+      <CardAction>
+        <SegmentedControl label="Map labels" value={mode} onChange={setMode}
+          options={[{ value: 'codes', label: 'Codes' }, { value: 'amounts', label: 'Net pay' }]} />
+      </CardAction>
+    </CardHeader>
     <div className="canvas">
       <ComposableMap viewBox={compact ? "90 0 550 520" : "0 0 720 520"} width={720} height={520} projection="geoAzimuthalEqualArea"
         projectionConfig={{ rotate: [-12, -52, 0], scale: 810 }} aria-label="European countries by take-home share">
@@ -61,19 +62,19 @@ export default function EuropeanMap({ rows, country, average, inspect }) {
             {geographies.map(geo => {
               const row = byName[geo.properties.NAME]
               return <path key={geo.rsmKey} d={geo.svgPath} className={row ? 'region' : ''}
-                fill={row?.keep == null ? 'var(--land)' : scale(row.keep)}
+                fill={row?.keep == null ? 'var(--land)' : shade(row.keep)}
                 stroke="var(--sea)" strokeWidth={1.2}
                 {...(row && interactions(row))} />
             })}
             {[country, hovered].map((row, i) => row && <path key={i} pointerEvents="none"
               d={geographies.find(g => g.properties.NAME === row.name)?.svgPath}
-              fill="none" stroke={i ? '#fff' : 'var(--outline)'} strokeWidth={i ? 2 : 3} />)}
+              fill="none" stroke={i ? 'var(--pui-warning)' : 'var(--pui-ink)'} strokeWidth={i ? 2 : 3} />)}
           </>}
         </Geographies>
         {rows.map(row => {
           const [x, y, dx = 0, dy = 0] = labels[row.code]
           const active = row === country || row === hovered
-          const offset = amounts || ['LU', 'MT', 'BE'].includes(row.code)
+          const offset = amounts || ['LU', 'MT', 'BE', 'HR', 'SI'].includes(row.code)
           const width = amounts ? 52 : 26
           return <g key={row.code} transform={`translate(${x},${y})`} className={amounts ? "marker amount" : "marker"}
             role="button" tabIndex={0} aria-pressed={row === country}
@@ -82,11 +83,11 @@ export default function EuropeanMap({ rows, country, average, inspect }) {
               if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); inspect(row.name) }
             }}
             {...interactions(row)}>
-            {offset && <line x2={dx} y2={dy} stroke="var(--ink)" strokeWidth="1" />}
+            {offset && <line x2={dx} y2={dy} stroke="var(--pui-ink)" strokeWidth="1" />}
             <g transform={offset ? `translate(${dx},${dy})` : undefined}>
               <rect x={-width / 2} y="-10" width={width} height="20" rx="5"
-                fill={active ? '#fff' : amounts || offset ? '#102235' : 'transparent'} />
-              <text textAnchor="middle" y="4" fill={active || (!offset && (row.keep > 81)) ? '#0c2032' : row.net == null && !offset ? 'var(--ink)' : '#fff'}>
+                fill={active ? 'var(--pui-ink)' : 'var(--pui-paper)'} fillOpacity={active || amounts || offset ? 1 : 0.84} />
+              <text textAnchor="middle" y="4" fill={active ? 'var(--pui-paper)' : 'var(--pui-ink)'}>
                 {amounts ? money(row.net) : row.code}
               </text>
             </g>
@@ -95,8 +96,8 @@ export default function EuropeanMap({ rows, country, average, inspect }) {
       </ComposableMap>
     </div>
     <div className="legend">
-      <div><div className="gradient" style={{ background: 'linear-gradient(90deg,' + colors.join(',') + ')' }} />
-        <div className="ticks">{scale.domain().map(n => <span key={n}>{n}%</span>)}</div>
+      <div><div className="gradient" style={{ background: 'linear-gradient(90deg,' + ticks.map(shade).join(',') + ')' }} />
+        <div className="ticks">{ticks.map(n => <span key={n}>{n}%</span>)}</div>
       </div>
       <span><i />No data</span>
     </div>
@@ -113,5 +114,5 @@ export default function EuropeanMap({ rows, country, average, inspect }) {
         <small>{diff > 0 ? '+' : ''}{diff.toFixed(1)} pp vs. EU average</small>
       </>}
     </div>}
-  </section>
+  </Card>
 }

@@ -1,33 +1,41 @@
+import {
+  AnimatedNumber, Badge, BreakdownBar, BreakdownList, BreakdownRow, Button,
+  Card, CardContent, CardFooter, CardHeader, EmptyState, Separator,
+} from '@pocroianu/ui'
 import { money, percent } from '../utils/explorer'
 import Icon from './Icon'
 
-export function CountrySelect({ rows, country, onChange, label }) {
-  return <select aria-label={label} value={country.name} onChange={event => onChange(event.target.value)}>
-    {rows.map(row => <option key={row.code} value={row.name}>{row.name}{row.net == null ? ' (no data)' : ''}</option>)}
-  </select>
-}
-
-export default function SalaryBreakdown({ rows, country, onChange, average, compare }) {
-  const { code, gross, net, keep, tax, source } = country
+export default function SalaryBreakdown({ rows, country, onChange, average, compare, label }) {
+  const { code, name, gross, net, tax, source } = country
   const gap = Math.round(net - average)
-  return <section className="panel detail" aria-label="Country breakdown">
-    <div className="country">
-      <span className="code">{code}</span>
-      <CountrySelect {...{ rows, country, onChange }} label="Inspect country" />
-      {source && <a href={source} target="_blank" rel="noreferrer" aria-label="Open salary source" title="Salary source"><Icon name="arrow" /></a>}
-    </div>
-    <div className="breakdown" aria-live="polite">
-      {net == null ? <p>No salary figures are available for {country.name} at these gross salaries.</p> : <>
-        <div className="ring" style={{ '--share': keep + '%' }}>
-          <div><small>Monthly net pay</small><b>{money(net)}</b>
-            <span>{gap === 0 ? 'At EU average' : money(Math.abs(gap)) + (gap > 0 ? ' above' : ' below') + ' EU avg.'}</span>
-          </div>
-        </div>
-        <div className="line"><span>Gross salary</span><strong>{money(gross)}</strong></div>
-        <div className="line"><span><i />Take-home</span><small>{percent(keep)}</small><strong>{money(net)}</strong></div>
-        <div className="line"><span><i className="tax" />Tax & deductions</span><small>{percent(tax)}</small><strong>{money(gross - net)}</strong></div>
-      </>}
-    </div>
-    <button className="compare" onClick={compare}><Icon name="compare" />Compare countries</button>
-  </section>
+  return <Card className="detail" aria-label={name + ' breakdown'}>
+    <CardHeader>
+      <Badge tone="accent">{code}</Badge>
+      <select aria-label={label} value={name} onChange={event => onChange(event.target.value)}>
+        {rows.map(row => <option key={row.code} value={row.name}>{row.name}{row.net == null ? ' (no data)' : ''}</option>)}
+      </select>
+    </CardHeader>
+    {net == null ? <EmptyState title={'No salary data for ' + name}>
+      The 2025 dataset has no observations for this country. Choose another country to see its take-home pay.
+    </EmptyState> : <CardContent>
+      <div className="net">
+        Monthly net pay
+        <AnimatedNumber value={net} format={money} />
+        {gap === 0 ? 'At the EU average' : money(Math.abs(gap)) + (gap > 0 ? ' above' : ' below') + ' the EU average'}
+      </div>
+      <Separator />
+      <BreakdownBar label={name + ' gross salary'} format={money} locale="en-IE" items={[
+        { label: 'Take-home', value: net },
+        { label: 'Deductions', value: gross - net, color: 'var(--pui-series-2)' },
+      ]} />
+      <BreakdownList>
+        <BreakdownRow label="Gross salary" value={money(gross)} />
+        <BreakdownRow label="Effective tax rate" value={percent(tax)} emphasis="subtotal" />
+      </BreakdownList>
+    </CardContent>}
+    {(source || compare) && <CardFooter>
+      {source && <a href={source} target="_blank" rel="noreferrer">Source calculator</a>}
+      {compare && <Button onClick={compare}><Icon name="compare" />Compare countries</Button>}
+    </CardFooter>}
+  </Card>
 }

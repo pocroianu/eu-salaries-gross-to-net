@@ -1,12 +1,17 @@
-import { money } from '../utils/explorer'
+import { NumberSliderInput, Tooltip } from '@pocroianu/ui'
+import { presets } from '../utils/explorer'
 
 export default function SalaryInput({ gross, onChange }) {
-  return <div className="salary">
-    <strong>Monthly gross salary</strong>
-    <div className="segments" role="group" aria-label="Monthly gross salary">
-      {[2000, 3500, 5000].map(value =>
-        <button key={value} aria-pressed={gross === value} onClick={() => onChange(value)}>{money(value)}</button>
-      )}
-    </div>
+  // Removing the grouping separator on focus resets the native selection.
+  function selectDraft({ target }) {
+    if (target.inputMode === 'decimal') queueMicrotask(() => target.select())
+  }
+
+  return <div onFocus={selectDraft}>
+    <NumberSliderInput label="Monthly gross salary" prefix="€" locale="en-IE"
+      value={gross} onChange={onChange} presets={presets} min={presets[0]} max={presets.at(-1)}
+      hint={<>{presets.includes(gross) ? '2025 data' : 'Estimate'} <Tooltip label="How pay is estimated">
+        Presets use the original figures. Other amounts use a straight line between the two nearest salaries.
+      </Tooltip></>} />
   </div>
 }

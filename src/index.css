@@ -1,68 +1,15 @@
-:root {
-  color-scheme: dark;
-  --bg: #0a1019;
-  --panel: #111b28;
-  --control: #192636;
-  --border: #293648;
-  --ink: #f2f6fb;
-  --muted: #a1b0c3;
-  --mint: #61e3c2;
-  --purple: #ab9aff;
-  --sea: #0e1926;
-  --land: #304054;
-  --grid: #243245;
-  --outline: #f6f7ff;
-  --tint: #153334;
-  font: 15px/1.5 "Inter", "Segoe UI", system-ui, sans-serif;
-  font-variant-numeric: tabular-nums;
-  background: var(--bg);
-  color: var(--ink);
-  scroll-behavior: smooth;
-}
-:root[data-theme="light"] {
-  color-scheme: light;
-  --bg: #f3f6f9;
-  --panel: #fff;
-  --control: #eef2f6;
-  --border: #d7dfe7;
-  --ink: #102237;
-  --muted: #546478;
-  --mint: #087c69;
-  --purple: #7154cb;
-  --sea: #f2f7fc;
-  --land: #cfdae6;
-  --grid: #d9e3ed;
-  --outline: #071930;
-  --tint: #def6ef;
-}
-* { box-sizing: border-box }
-body, h1, h2, p { margin: 0 }
-h1 { font-size: clamp(32px, 3.4vw, 52px); letter-spacing: -.05em; line-height: 1.13; font-weight: 650 }
-h1 em { font-family: Georgia, serif; color: var(--mint); font-weight: 400; letter-spacing: -.04em }
-h2 { font-size: 19px; font-weight: 620; letter-spacing: -.025em }
-p, small, footer { color: var(--muted) }
-p { line-height: 1.65 }
-small { font-size: 13px }
-button, select, input, a {
-  font: inherit; color: inherit; border: 1px solid var(--border);
-  background: transparent; padding: 0 13px; border-radius: 8px;
-  min-height: 38px; font-size: 13px; font-weight: 550;
-}
-button, a, select { cursor: pointer; transition: background .16s, color .16s }
-button, a, .segments, .mast, .intro, .tools, .country, .line, .maphead, h2, .stat small, .search {
-  display: flex; align-items: center; gap: 9px;
-}
-button, a { justify-content: center }
-button:hover, a:hover, select:hover { background: var(--control) }
-button[aria-pressed="true"] { color: var(--mint); background: var(--tint) }
-select { min-width: 0; padding-right: 6px }
-option { background: var(--panel); color: var(--ink) }
-:focus-visible { outline: 3px solid var(--mint); outline-offset: 2px }
-.square { width: 38px; padding: 0 }
-.segments { border: 1px solid var(--border); padding: 4px; background: var(--bg); border-radius: 11px; gap: 3px }
-.segments button { flex: 1; border: none; min-height: 31px; white-space: nowrap; color: var(--muted); border-radius: 7px }
-.segments button[aria-pressed=true] { background: var(--control); color: var(--ink); box-shadow: 0 1px 3px #0002 }
+/* Hallmark | Editorial salary explorer | Shared UI tokens */
+/* Keep each control beside the figures it changes. */
+html, body { overflow-x: clip; background: var(--pui-bg) }
+body { margin: 0; color: var(--pui-ink); font-family: var(--pui-font) }
+button, select, input { font: inherit; color: inherit; font-variant-numeric: tabular-nums }
+select, button { cursor: pointer }
+a { color: var(--pui-accent); text-underline-offset: .2em }
+h1, h2, h3 { min-width: 0; overflow-wrap: break-word }
+h1, .difference { margin: 0; font: 500 clamp(2.4rem, 5vw, 4rem)/1.02 var(--pui-font-display); letter-spacing: -.035em }
+.pui-root .pui-tab-trigger:focus-visible { outline-offset: -3px }
+dialog::backdrop { background: var(--pui-backdrop) }
+dialog.pui-dialog { color: var(--pui-ink); width: min(480px, 92%); max-height: 85dvh; overflow-y: auto }
 @media (prefers-reduced-motion: reduce) {
-  :root { scroll-behavior: auto }
   *, *::before, *::after { transition: none !important; animation: none !important }
 }

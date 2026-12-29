@@ -1,27 +1,29 @@
-.atlas { overflow: hidden; display: flex; flex-direction: column; min-width: 0 }
-.maphead { justify-content: space-between; padding: 15px 22px; border-bottom: 1px solid var(--border) }
-.maphead svg { width: 21px; height: 21px }
+/* Hallmark | European atlas | Sequential take-home scale */
+/* Keep neutral land distinct from the lowest observed share. */
+:root {
+  --sea: var(--pui-paper-hover);
+  --land: var(--pui-line);
+  --grid: var(--pui-soft);
+}
+.workspace .atlas { overflow: clip; padding: 0; display: flex; flex-direction: column; min-width: 0 }
+.atlas .pui-card-head { align-items: center; padding: 1rem 1.3rem; margin: 0; border-bottom: 1px solid var(--pui-line) }
 .canvas { background: var(--sea); display: grid; align-items: center; flex: 1 }
 .canvas > svg { display: block; width: 100%; height: auto; max-height: 490px }
 .region, .marker { cursor: pointer }
-.region { transition: fill .25s }
-.region:hover { filter: brightness(1.13) }
 .marker text { pointer-events: none; font-size: 12px; font-weight: 700 }
-.marker:focus-visible { outline: none }
-.marker:focus-visible rect { stroke: #fbbf24; stroke-width: 3px }
-.legend { display: flex; align-items: center; gap: 30px; padding: 15px 24px; color: var(--muted); font-size: 12px; border-top: 1px solid var(--border) }
+.marker:focus-visible rect { stroke: var(--pui-warning); stroke-width: 3px }
+.legend { display: flex; align-items: center; gap: 30px; padding: 15px 24px; color: var(--pui-muted); font-size: 12px; border-top: 1px solid var(--pui-line) }
 .legend > div { flex: 1 }
-.legend i { background: var(--land); width: 12px; height: 12px; vertical-align: middle }
-.gradient { height: 7px; border-radius: 6px }
+.legend i { display: inline-block; margin-right: .4rem; background: var(--land); width: 12px; height: 12px; vertical-align: middle }
+.gradient { height: 7px; border-radius: var(--pui-radius-xs) }
 .ticks { display: flex; justify-content: space-between; margin-top: 4px }
-.tip { position: fixed; z-index: 3; pointer-events: none; background: var(--panel); border: 1px solid var(--border); border-radius: 12px; box-shadow: 0 8px 26px #0003; padding: 14px 16px; width: 224px }
+.tip { position: fixed; z-index: 31; pointer-events: none; background: var(--pui-paper); border: 1px solid var(--pui-line); border-radius: var(--pui-radius-md); box-shadow: var(--pui-shadow-md); padding: 14px 16px; width: 224px }
 .tip div { display: flex; justify-content: space-between; font-size: 13px; margin: 5px 0 }
-.tip small { color: var(--mint); font-size: 12px }
+.tip small { color: var(--pui-accent); font-size: 12px }
 @media (max-width: 640px) {
-  .maphead { padding: 12px; gap: 4px }
-  .maphead h2 { font-size: 15px }
-  .maphead svg { display: none }
-  .maphead button { padding: 0 8px; font-size: 12px }
+  .atlas .pui-card-head { padding: 12px; gap: 4px }
+  .atlas .pui-card-title { font-size: 15px }
+  .atlas .pui-segment { padding: .4rem .5rem; font-size: 12px }
   .legend { padding: 12px; gap: 14px; font-size: 11px }
   .marker:not(.amount) text { font-size: 15px }
   .canvas > svg { max-height: none }

@@ -1,105 +1,72 @@
-.wrap { width: min(1300px, 92%); margin: auto }
-header { border-bottom: 1px solid var(--border) }
-.mast { height: 70px; gap: 16px }
-.brand { display: flex; gap: 11px; align-items: center; margin-right: auto; font-size: 20px; font-weight: 700; letter-spacing: -.04em }
-.brand img { width: 33px }
-.mast button:first-of-type { border: none; color: var(--muted) }
-.intro { justify-content: space-between; margin: 35px 0 29px; gap: 24px }
-.intro p { margin-top: 9px }
-.salary strong { display: block; font-size: 13px; margin-bottom: 8px; color: var(--muted); font-weight: 500 }
-.salary .segments { background: var(--panel) }
-.salary button { font-size: 15px; padding: 0 20px; min-height: 39px }
-.salary button[aria-pressed=true] { background: var(--mint); color: var(--bg) }
-.panel, dialog { background: var(--panel); border: 1px solid var(--border); border-radius: 17px; box-shadow: 0 3px 8px #00000008 }
-.stats { display: grid; grid-template-columns: repeat(4, 1fr); padding: 21px 0 }
-.stat { padding: 0 clamp(16px,2vw,34px); border-left: 1px solid var(--border) }
-.stat:first-child { border: none }
-.stat svg, .maphead svg { color: var(--mint) }
-.up svg { color: var(--purple) }
-.pin svg { color: #65a5fb }
-.stat div { display: flex; align-items: baseline; flex-wrap: wrap; gap: 0 12px; margin-top: 5px }
-.stat b { font-size: clamp(23px,2vw,31px); font-weight: 620; letter-spacing: -.04em; line-height: 1.25 }
-.stat span { font-size: 13px; color: var(--muted) }
-.explorer { display: grid; grid-template-columns: 1.95fr minmax(352px, 1fr); gap: 20px; margin: 20px 0 }
-.detail { height: 100%; padding: 23px 26px; display: flex; flex-direction: column }
-.country { border-bottom: 1px solid var(--border); padding-bottom: 17px }
-.code { color: var(--mint); background: var(--tint); padding: 6px 9px; font-weight: 700; font-size: 13px; border-radius: 7px }
-.country select { font-size: 20px; font-weight: 620; letter-spacing: -.03em; flex: 1; border: none; padding-left: 4px }
-.country a { color: var(--muted); border: none; padding: 0 8px }
-.breakdown { flex: 1; display: flex; flex-direction: column; justify-content: center }
-.ring {
-  width: min(224px, 80%); aspect-ratio: 1; border-radius: 50%; margin: 26px auto;
-  background: conic-gradient(var(--mint) 0 calc(var(--share) - .45%), transparent 0 var(--share), var(--purple) 0 99.55%, transparent 0);
-  padding: 14px;
-}
-.ring div { display: grid; text-align: center; align-content: center; height: 100%; border-radius: 50%; background: var(--panel) }
-.ring b { font-size: 37px; letter-spacing: -.05em; font-weight: 630 }
-.ring span { color: var(--mint); font-size: 12px }
-.line { padding: 11px 0; border-top: 1px solid var(--border); font-size: 14px }
-.line span { margin-right: auto }
-.line strong { min-width: 61px; text-align: right }
-i { display: inline-block; width: 9px; height: 9px; background: var(--mint); margin-right: 8px; border-radius: 3px }
-.tax { background: var(--purple) }
-.compare { margin-top: 15px; height: 43px; color: var(--mint); background: var(--tint); border-color: color-mix(in srgb,var(--mint) 26%,transparent); font-size: 14px }
-.rankings { padding: 23px 26px }
-.tools { margin-bottom: 20px; flex-wrap: wrap }
-.tools h2 { margin-right: auto }
-.search { position: relative; color: var(--muted) }
-.search svg { position: absolute; left: 10px }
-.search input { padding-left: 36px; width: 190px; color: var(--ink) }
-input::placeholder { color: var(--muted) }
-.rank { display: grid; grid-template-columns: 32px 155px 1fr repeat(4, 11%); width: 100%; text-align: right; gap: 6px; padding: 12px; border: none; border-top: 1px solid var(--border); border-radius: 0; font-size: 14px; font-weight: 400 }
+/* Hallmark | Salary workbench | Map and country ledger */
+/* Keep the monthly figures aligned across views. */
+.workspace { padding-block: 2rem 3rem }
+.intro, .explorer, .pair { display: grid; grid-template-columns: minmax(0, 1.65fr) minmax(360px, 1fr); gap: 1.25rem }
+.intro { align-items: center; margin-bottom: 1.75rem }
+.intro h1 { text-wrap: balance }
+.intro p { margin: .7rem 0 0; color: var(--pui-muted); font-size: 1rem }
+.intro .pui-chip { flex: 1 }
+.intro .pui-field-hint { display: inline-flex; gap: .4rem; align-items: center }
+.workspace .pui-strip { gap: 0; margin-bottom: 1.25rem; padding-block: 1.1rem; border-block: 1px solid var(--pui-line); grid-template-columns: repeat(5, minmax(0, 1fr)) }
+.workspace .pui-stat-card { padding: 0 1.15rem; background: none; border: 0; border-radius: 0 }
+.workspace .pui-stat-card:first-child { padding-left: 0 }
+.workspace .pui-stat-card + .pui-stat-card { border-left: 1px solid var(--pui-line) }
+.pair { grid-template-columns: repeat(2, minmax(0, 1fr)) }
+.difference { font-size: 1.9rem; margin: .6rem 0 1.3rem }
+.detail { height: 100%; display: flex; flex-direction: column }
+.detail .pui-card-head { align-items: center; gap: .8rem }
+.detail select, .search { background: var(--pui-paper); border: 1px solid var(--pui-line-strong); border-radius: var(--pui-radius-sm); padding: .5rem .65rem }
+.detail select { flex: 1; min-width: 0; font-weight: 600 }
+.detail .pui-card-content { flex: 1 }
+.detail .pui-separator { margin: 0 }
+.net { color: var(--pui-muted); font-size: .86rem }
+.net .pui-nums { display: block; color: var(--pui-accent); font: 500 3.3rem/1.1 var(--pui-font-display); letter-spacing: -.035em; margin-top: .55rem; font-variant-numeric: tabular-nums }
+.detail .pui-card-footer { flex-wrap: wrap; font-size: .85rem }
+.detail .pui-btn { flex: 1 }
+.tools, .search { display: flex; align-items: center }
+.tools { flex-wrap: wrap; gap: 1rem; margin-bottom: 1rem }
+.tools .pui-card-title { margin-right: auto }
+.search { gap: .5rem; font-size: .875rem }
+.search input { background: none; border: none; min-width: 0; width: 10rem }
+.rank { display: grid; align-items: center; grid-template-columns: 32px 155px minmax(0, 1fr) repeat(4, 11%); width: 100%; text-align: right; gap: 6px; padding: 12px; background: none; border: none; border-top: 1px solid var(--pui-line); font-size: .875rem }
 .rank > :nth-child(-n+3) { text-align: left }
-.rank > :first-child, .headings { color: var(--muted); font-size: 12px }
-.rank b { color: var(--mint) }
-.bar, .bar span { display: block; border-radius: 3px; height: 9px; background: var(--purple) }
-.bar:empty { background: var(--control) }
-.bar span { background: var(--mint); transition: width .25s }
-footer { text-align: center; padding: 26px 0 36px; font-size: 13px }
-dialog { width: min(92vw, 510px); padding: 26px; color: var(--ink) }
-dialog::backdrop { background: #020912ad; backdrop-filter: blur(5px) }
-dialog .square { float: right }
-dialog h2 { min-height: 38px }
-dialog p { margin-top: 16px; font-size: 14px }
-.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 5px 12px; margin-top: 16px }
-.pair small { grid-column: span 2; border-top: 1px solid var(--border); padding-top: 10px }
-@media (max-width: 1000px) {
-  .salary button { padding: 0 13px }
-  .stat div { flex-direction: column }
-  .detail { padding: 18px }
-  .tools h2 { width: 100% }
-}
+.rank > :first-child, .headings { color: var(--pui-muted); font-size: .8rem }
+.rank b { color: var(--pui-accent) }
+.rank:hover, .rank[aria-pressed=true] { background: var(--pui-tint) }
+.bar, .bar span { display: block; height: 7px; background: var(--pui-soft); border-radius: var(--pui-radius-pill) }
+.bar span { transform-origin: left; background: var(--pui-series-0) }
 @media (max-width: 900px) {
-  .explorer { grid-template-columns: 1fr }
-  .intro { flex-direction: column; align-items: stretch }
-  .stats { grid-template-columns: repeat(2, 1fr); row-gap: 22px }
-  .stat:nth-child(3) { border: none }
-  .stat div { flex-direction: row }
-  .rank { grid-template-columns: 24px 128px 1fr repeat(3, 14%) }
+  .explorer { grid-template-columns: minmax(0, 1fr) }
+  .workspace .pui-stat-card { padding-inline: .55rem }
+  .rank { grid-template-columns: 24px 128px minmax(0, 1fr) repeat(3, 14%) }
   .rank > :nth-child(4) { display: none }
 }
-@media (max-width: 640px) {
-  .wrap { width: calc(100% - 28px) }
-  .mast { gap: 5px; height: 60px }
-  .mast button:first-of-type { padding: 0 6px; font-size: 12px; gap: 5px }
-  .brand { font-size: 16px; gap: 7px }
-  .brand img { width: 28px }
-  .intro { margin: 24px 0 16px; gap: 16px }
-  .intro p { font-size: 14px }
-  .stat { padding: 0 12px }
-  .stat small { font-size: 12px; gap: 6px }
-  .stat div { flex-direction: column }
-  .stat svg { width: 15px }
-  .stats { padding: 16px 0; row-gap: 16px }
-  .explorer { gap: 14px; margin: 14px 0 }
-  .rankings, dialog { padding: 16px 12px }
-  .tools > :is(select, .search), .search input { flex: 1; width: 100%; min-width: 0 }
-  .tools { display: grid; grid-template-columns: 1fr auto }
-  .tools h2 { grid-column: span 2 }
-  .rank { grid-template-columns: 18px 1fr 57px 49px 65px; padding: 12px 0; font-size: 12px; gap: 3px }
+@media (max-width: 760px) {
+  .intro, .pair { grid-template-columns: minmax(0, 1fr) }
+  .workspace .pui-strip { grid-template-columns: repeat(6, minmax(0, 1fr)); row-gap: 1rem }
+  .workspace .pui-stat-card { grid-column: span 2 }
+  .workspace .pui-stat-card:nth-child(n+4) { grid-column: span 3 }
+  .workspace .pui-stat-card:nth-child(4) { border: 0; padding-left: 0 }
+  .workspace .pui-stat-label { font-size: .75rem }
+  .rank { grid-template-columns: 16px minmax(0, 1fr) 54px 49px 65px; padding: 12px 0; font-size: 12px; gap: 3px }
   .rank > :nth-child(3) { display: none }
   .rank strong { overflow-wrap: anywhere }
-  .line { font-size: 13px; gap: 5px }
-  .line strong { min-width: 52px }
-  .pair select { padding-left: 4px }
+}
+@media (max-width: 560px) {
+  .pui-shell .pui-wrap { padding-inline: .85rem }
+  .workspace { padding-block: 1.5rem }
+  .method-label { display: none }
+  .pui-shell .pui-header-inner, .pui-shell .pui-header-actions { gap: .25rem }
+  .pui-shell .pui-theme-option { padding-inline: .42rem }
+  .pui-header-actions .pui-btn { padding: .45rem }
+  .workspace .pui-card:not(.atlas) { padding: 1rem .75rem }
+  .workspace .pui-stat-head { min-height: 2.3rem; align-items: flex-start }
+  .workspace .pui-stat-card:nth-child(n+4) .pui-stat-head { min-height: auto }
+  .workspace .pui-stat-value { font-size: 1.17rem }
+  .workspace .pui-tab-trigger { flex: 1; padding-inline: .45rem }
+  .tools .pui-segments { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); width: 100% }
+  .tools .pui-segment { font-size: .79rem; padding-inline: .2rem }
+  .search { width: 100% }
+  .search input { flex: 1 }
+  .workspace .pui-legend { padding-inline: .2rem; gap: .3rem }
 }
