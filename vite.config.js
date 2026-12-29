@@ -21,7 +21,6 @@ const cspMetaPlugin = {
 // https://vitejs.dev/config/
 export default defineConfig({
   plugins: [cspMetaPlugin],
-  esbuild: { jsx: 'automatic', jsxImportSource: 'preact' },
   // Base path for GitHub Pages deployment
   base: '/eu-salaries-gross-to-net/',
   build: {

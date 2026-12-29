@@ -6,15 +6,20 @@
   "scripts": {
     "dev": "vite",
     "build": "vite build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "test": "node --test src/utils/explorer.test.js",
+    "build:blood": "cd blood && node build.mjs",
+    "test:ui": "node tests/browser.mjs",
+    "benchmark": "node tests/benchmark.mjs"
   },
   "dependencies": {
-    "d3": "^7.8.5",
     "@pocroianu/blood-ui": "git+https://github.com/pocroianu/blood-ui.git#249c44341af3568fff0321b7e44d35acfe86630d",
-    "preact": "^10.26.0",
+    "d3": "^7.8.5",
     "topojson-client": "^3.1.0"
   },
   "devDependencies": {
+    "binaryen": "134.0.0",
+    "playwright-core": "^1.59.1",
     "vite": "^6.4.6"
   }
 }

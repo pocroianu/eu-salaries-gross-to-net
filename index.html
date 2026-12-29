@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
@@ -7,12 +7,468 @@
     <meta name="referrer" content="strict-origin-when-cross-origin" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,600&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,600&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap"
+      rel="stylesheet"
+    />
     <title>EU Salaries: Gross to Net Visualization</title>
   </head>
   <body>
     <noscript>Enable JavaScript to compare monthly take-home pay across Europe.</noscript>
-    <div id="root"></div>
-    <script type="module" src="/src/main.jsx"></script>
+    <div id="root">
+      <div data-theme="system" class="pui-root">
+        <div class="pui-shell pui-nums">
+          <header class="pui-header">
+            <div class="pui-wrap pui-header-inner">
+              <div class="pui-brand">
+                <img width="28" height="28" src="/favicon.svg" alt="" />
+                EU Salaries
+              </div>
+              <div class="pui-header-actions">
+                <button type="button" aria-label="Methodology" class="pui-btn pui-btn-ghost pui-btn-sm">
+                  <svg
+                    aria-hidden="true"
+                    width="18"
+                    height="18"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <path d="M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M12 11v5m0-9v.3"></path>
+                  </svg>
+                  <span class="method-label">Methodology</span>
+                </button>
+                <div role="radiogroup" aria-label="Color theme" class="pui-theme-toggle">
+                  <button
+                    type="button"
+                    role="radio"
+                    aria-checked="false"
+                    data-active="false"
+                    class="pui-theme-option"
+                  >
+                    <span class="pui-theme-label">Light</span>
+                  </button>
+                  <button
+                    type="button"
+                    role="radio"
+                    aria-checked="false"
+                    data-active="false"
+                    class="pui-theme-option"
+                  >
+                    <span class="pui-theme-label">Dark</span>
+                  </button>
+                  <button
+                    type="button"
+                    role="radio"
+                    aria-checked="true"
+                    data-active="true"
+                    class="pui-theme-option"
+                  >
+                    <span aria-hidden="true" class="pui-theme-pill"></span>
+                    <span class="pui-theme-label">System</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </header>
+          <main class="pui-main">
+            <div class="pui-wrap workspace">
+              <div class="intro">
+                <div>
+                  <h1>Take-home pay across Europe</h1>
+                  <p>Compare what you keep after deductions on the same gross salary.</p>
+                </div>
+                <div>
+                  <div class="pui-slider-field pui-nums">
+                    <div class="pui-slider-head">
+                      <label for="salary" class="pui-field-label">Monthly gross salary</label>
+                      <span class="pui-field-hint">
+                        <span id="estimate"></span>
+                        <span class="pui-tip">
+                          <button
+                            type="button"
+                            aria-label="How pay is estimated"
+                            class="pui-tip-trigger"
+                            aria-describedby="help"
+                          >
+                            ?
+                          </button>
+                          <span role="tooltip" class="pui-tip-content" id="help" hidden="">
+                            Presets use the original figures. Other amounts use a straight line between the
+                            two nearest salaries.
+                          </span>
+                        </span>
+                      </span>
+                    </div>
+                    <div class="pui-input-box">
+                      <span class="pui-affix">€</span>
+                      <input id="salary" inputmode="decimal" type="text" />
+                    </div>
+                    <div class="pui-range-wrap" style="--pui-progress: 0%">
+                      <input
+                        aria-label="Monthly gross salary slider"
+                        aria-valuetext="€ 2,000"
+                        type="range"
+                        min="2000"
+                        max="5000"
+                        step="1"
+                        value="2000"
+                      />
+                    </div>
+                    <div role="group" aria-label="Monthly gross salary presets" class="pui-chips">
+                      <button type="button" aria-pressed="true" class="pui-chip">2,000</button>
+                      <button type="button" aria-pressed="false" class="pui-chip">3,500</button>
+                      <button type="button" aria-pressed="false" class="pui-chip">5,000</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="pui-strip"></div>
+              <div class="pui-tabs">
+                <div role="tablist" aria-label="Explore salaries" class="pui-tabs-list">
+                  <button
+                    type="button"
+                    role="tab"
+                    id="tab-map"
+                    aria-selected="true"
+                    aria-controls="panel-map"
+                    tabindex="0"
+                    data-state="active"
+                    class="pui-tab-trigger"
+                  >
+                    <span aria-hidden="true" class="pui-tab-indicator"></span>
+                    <span class="pui-tab-label">Map</span>
+                  </button>
+                  <button
+                    type="button"
+                    role="tab"
+                    id="tab-rankings"
+                    aria-selected="false"
+                    aria-controls="panel-rankings"
+                    tabindex="-1"
+                    data-state="inactive"
+                    class="pui-tab-trigger"
+                  >
+                    <span class="pui-tab-label">Rankings</span>
+                  </button>
+                  <button
+                    type="button"
+                    role="tab"
+                    id="tab-compare"
+                    aria-selected="false"
+                    aria-controls="panel-compare"
+                    tabindex="-1"
+                    data-state="inactive"
+                    class="pui-tab-trigger"
+                  >
+                    <span class="pui-tab-label">Compare</span>
+                  </button>
+                </div>
+                <div role="tabpanel" id="panel-map" aria-labelledby="tab-map" class="pui-tab-panel explorer">
+                  <section aria-label="Interactive map" class="pui-card pui-card-normal atlas">
+                    <div class="pui-card-head">
+                      <h3 class="pui-card-title">Take-home share</h3>
+                      <div class="pui-card-action">
+                        <div role="radiogroup" aria-label="Map labels" class="pui-segments">
+                          <label data-active="true" class="pui-segment">
+                            <input type="radio" name="labels" value="codes" checked="" />
+                            <span aria-hidden="true" class="pui-segment-pill"></span>
+                            <span class="pui-segment-label">Codes</span>
+                          </label>
+                          <label data-active="false" class="pui-segment">
+                            <input type="radio" name="labels" value="amounts" />
+                            <span class="pui-segment-label">Net pay</span>
+                          </label>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="canvas">
+                      <svg viewBox="0 0 720 520" aria-label="European countries by take-home share"></svg>
+                    </div>
+                    <div class="legend">
+                      <div>
+                        <div class="gradient"></div>
+                        <div class="ticks">
+                          <span>55%</span>
+                          <span>65%</span>
+                          <span>75%</span>
+                          <span>85%</span>
+                          <span>95%</span>
+                        </div>
+                      </div>
+                      <span>
+                        <i></i>
+                        No data
+                      </span>
+                    </div>
+                  </section>
+                  <div tabindex="-1" id="detail"></div>
+                </div>
+                <div
+                  role="tabpanel"
+                  id="panel-rankings"
+                  aria-labelledby="tab-rankings"
+                  class="pui-tab-panel"
+                  hidden=""
+                >
+                  <section class="pui-card pui-card-normal rankings">
+                    <div class="tools">
+                      <h3 class="pui-card-title">Country rankings</h3>
+                      <label class="search">
+                        <svg
+                          aria-hidden="true"
+                          width="18"
+                          height="18"
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="currentColor"
+                          stroke-width="1.8"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                        >
+                          <path d="M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0m-2 5 6 6"></path>
+                        </svg>
+                        <input type="search" placeholder="Find a country" aria-label="Find a country" />
+                      </label>
+                      <div class="pui-switch-row">
+                        <div class="pui-switch-copy">
+                          <label for="eu-only" class="pui-switch-label">EU only</label>
+                        </div>
+                        <button
+                          id="eu-only"
+                          type="button"
+                          role="switch"
+                          aria-checked="false"
+                          data-state="unchecked"
+                          class="pui-switch"
+                        >
+                          <span aria-hidden="true" class="pui-switch-thumb" style="transform: none"></span>
+                        </button>
+                      </div>
+                      <button type="button" class="pui-btn pui-btn-outline pui-btn-sm">
+                        <svg
+                          aria-hidden="true"
+                          width="18"
+                          height="18"
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="currentColor"
+                          stroke-width="1.8"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                        >
+                          <path d="M8 4v16l-4-4M16 20V4l4 4"></path>
+                        </svg>
+                        <span>High to low</span>
+                      </button>
+                      <div role="radiogroup" aria-label="Sort by" class="pui-segments">
+                        <label data-active="true" class="pui-segment">
+                          <input type="radio" name="metric" value="net" checked="" />
+                          <span aria-hidden="true" class="pui-segment-pill"></span>
+                          <span class="pui-segment-label">Net pay</span>
+                        </label>
+                        <label data-active="false" class="pui-segment">
+                          <input type="radio" name="metric" value="gross" />
+                          <span class="pui-segment-label">Gross pay</span>
+                        </label>
+                        <label data-active="false" class="pui-segment">
+                          <input type="radio" name="metric" value="tax" />
+                          <span class="pui-segment-label">Effective tax rate</span>
+                        </label>
+                        <label data-active="false" class="pui-segment">
+                          <input type="radio" name="metric" value="keep" />
+                          <span class="pui-segment-label">Take-home %</span>
+                        </label>
+                      </div>
+                    </div>
+                    <div class="rank headings">
+                      <span>#</span>
+                      <span>Country</span>
+                      <span>Share of gross</span>
+                      <span>Gross</span>
+                      <span>Net pay</span>
+                      <span>Tax rate</span>
+                      <span>Take-home</span>
+                    </div>
+                    <div id="results"></div>
+                    <div hidden="" class="pui-empty" role="status">
+                      No matching countries. Try another name or country code.
+                    </div>
+                  </section>
+                </div>
+                <div
+                  role="tabpanel"
+                  id="panel-compare"
+                  aria-labelledby="tab-compare"
+                  class="pui-tab-panel"
+                  hidden=""
+                >
+                  <h2 tabindex="-1" aria-live="polite" class="difference"></h2>
+                  <div class="pair"></div>
+                </div>
+              </div>
+            </div>
+            <dialog aria-labelledby="method-title" class="pui-dialog">
+              <div class="pui-dialog-head">
+                <h2 id="method-title" class="pui-dialog-title">Methodology</h2>
+                <button type="button" aria-label="Close dialog" class="pui-btn pui-btn-ghost pui-btn-icon">
+                  <svg
+                    aria-hidden="true"
+                    width="18"
+                    height="18"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <path d="M6 6l12 12M6 18 18 6"></path>
+                  </svg>
+                </button>
+              </div>
+              <p>
+                The 2025 scenarios use monthly gross salaries of €2,000, €3,500, €5,000 for a single
+                30-year-old with no children living in the capital. Some exchange rates date from January
+                2024.
+              </p>
+              <p>
+                Other salaries use linear interpolation between the nearest two net figures. Estimates may
+                miss tax thresholds. Values are rounded for display.
+              </p>
+              <p>
+                Take-home share is net pay divided by gross pay. The effective tax rate includes all
+                deductions between gross and net.
+              </p>
+              <p>
+                EU figures weight the 25 members with data equally. Ireland and Finland have no observations.
+                Iceland, Switzerland and the UK appear for comparison only.
+              </p>
+              <p>Each country’s source link opens its calculator. Figures are illustrative.</p>
+            </dialog>
+          </main>
+          <footer class="pui-footer">
+            <div class="pui-wrap pui-footer-inner">
+              2025 salary scenarios for a single 30-year-old with no children living in the capital.
+              Individual results may differ.
+            </div>
+          </footer>
+        </div>
+        <template id="detail-template">
+          <section class="pui-card pui-card-normal detail">
+            <div class="pui-card-head">
+              <span data-pui-tone="accent" class="pui-badge pui-badge-subtle"></span>
+              <select aria-label="Inspect country"></select>
+            </div>
+            <div hidden="" class="pui-empty">
+              <strong></strong>
+              <p>
+                The 2025 dataset has no observations for this country. Choose another country to see its
+                take-home pay.
+              </p>
+            </div>
+            <div class="pui-card-content">
+              <div class="net">
+                Monthly net pay
+                <span class="pui-nums"></span>
+                <span class="gap"></span>
+              </div>
+              <div
+                role="separator"
+                aria-orientation="horizontal"
+                class="pui-separator pui-separator-horizontal"
+              ></div>
+              <div role="group" class="pui-chart">
+                <div aria-live="polite" class="pui-chart-readout pui-nums">
+                  <span class="pui-readout-name">Total</span>
+                  <span class="pui-readout-figures">
+                    <strong></strong>
+                    <span class="pui-readout-share">100%</span>
+                  </span>
+                </div>
+                <div aria-hidden="true" class="pui-track">
+                  <span class="pui-track-segment" style="background-color: var(--pui-series-0)"></span>
+                  <span class="pui-track-segment" style="background-color: var(--pui-series-2)"></span>
+                </div>
+                <div class="pui-legend-list">
+                  <button type="button" data-active="false" aria-pressed="false" class="pui-legend pui-nums">
+                    <span class="pui-legend-left">
+                      <i
+                        aria-hidden="true"
+                        class="pui-swatch"
+                        style="background-color: var(--pui-series-0)"
+                      ></i>
+                      <span class="pui-legend-name">Take-home</span>
+                    </span>
+                    <span class="pui-legend-right">
+                      <strong></strong>
+                      <span class="pui-legend-share"></span>
+                    </span>
+                  </button>
+                  <button type="button" data-active="false" aria-pressed="false" class="pui-legend pui-nums">
+                    <span class="pui-legend-left">
+                      <i
+                        aria-hidden="true"
+                        class="pui-swatch"
+                        style="background-color: var(--pui-series-2)"
+                      ></i>
+                      <span class="pui-legend-name">Deductions</span>
+                    </span>
+                    <span class="pui-legend-right">
+                      <strong></strong>
+                      <span class="pui-legend-share"></span>
+                    </span>
+                  </button>
+                </div>
+              </div>
+              <dl class="pui-list">
+                <div data-emphasis="normal" class="pui-list-row pui-row-normal">
+                  <dt class="pui-row-label"><span>Gross salary</span></dt>
+                  <dd class="pui-row-value pui-nums"></dd>
+                </div>
+                <div data-emphasis="subtotal" class="pui-list-row pui-row-subtotal">
+                  <dt class="pui-row-label"><span>Effective tax rate</span></dt>
+                  <dd class="pui-row-value pui-nums"></dd>
+                </div>
+              </dl>
+            </div>
+            <div class="pui-card-footer">
+              <a target="_blank" rel="noreferrer">Source calculator</a>
+              <button type="button" class="pui-btn pui-btn-secondary pui-btn-md">
+                <svg
+                  aria-hidden="true"
+                  width="18"
+                  height="18"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M3 7h18l-4-4M21 17H3l4 4"></path>
+                </svg>
+                Compare countries
+              </button>
+            </div>
+          </section>
+        </template>
+        <template id="rank-template">
+          <button aria-pressed="false" class="rank">
+            <span></span>
+            <strong></strong>
+            <span class="bar"><span></span></span>
+            <span></span>
+            <b></b>
+            <span></span>
+            <span></span>
+          </button>
+        </template>
+      </div>
+    </div>
+    <script type="module" src="/src/main.js"></script>
   </body>
 </html>

@@ -13,3 +13,5 @@ dialog.pui-dialog { color: var(--pui-ink); width: min(480px, 92%); max-height: 8
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition: none !important; animation: none !important }
 }
+
+[hidden] { display: none !important }

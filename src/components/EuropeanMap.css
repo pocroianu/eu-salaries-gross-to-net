@@ -28,3 +28,8 @@
   .marker:not(.amount) text { font-size: 15px }
   .canvas > svg { max-height: none }
 }
+
+.marker rect { fill: var(--pui-paper) }
+.marker text { fill: var(--pui-ink) }
+.marker:is([aria-pressed=true],.hovered) rect { fill: var(--pui-ink); fill-opacity: 1 }
+.marker:is([aria-pressed=true],.hovered) text { fill: var(--pui-paper) }

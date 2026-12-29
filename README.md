@@ -1,79 +1,27 @@
-# EU Salaries: Gross to Net Visualization
+# EU Salaries
 
-An interactive visualization tool for comparing net salaries after taxes and social security deductions across European countries.
+[Compare take-home pay across Europe](https://pocroianu.net/eu-salaries-gross-to-net/)
 
-## Features
+Choose a monthly gross salary from EUR 2,000 to 5,000. Explore the map, filter and sort the rankings, or compare two countries. The 2025 dataset covers 28 countries. Ireland and Finland are shown without estimates. The EU average weights each of the 25 EU countries with data equally.
 
-- Interactive salary input with slider
-- Country selection for detailed breakdown
-- Visual breakdown of tax and social security deductions
-- European map with color-coded net salary percentages
-- Comparison chart of top countries by net salary percentage
+The figures describe a single 30-year-old with no children living in the capital. The app preserves observed net salaries at EUR 2,000, 3,500 and 5,000 and interpolates between adjacent observations. Each breakdown links to its source. Interpolation may miss tax thresholds. Some exchange rates date from January 2024.
 
-## Project Overview
+## Architecture
 
-This application allows users to:
-- Input a gross salary amount
-- Select a European country
-- View a detailed breakdown of taxes and deductions
-- Compare net salary percentages across European countries
-- Visualize the data on an interactive map and chart
+- Blood computes the interpolation numerator in integer cents. The browser divides by the interval and converts to euros, preserving fractional cents until display.
+- Native HTML and JavaScript handle events and update the DOM. Blood UI supplies styles, input snapping, the EU filter switch and proportional bar scaling.
+- D3 and TopoJSON project the country outlines once. Changing salary updates labels and colors in place.
+- Vite bundles static assets. The committed blood/core.js runs under the site's script policy without WebAssembly compilation in the browser.
 
-## Data Visualization
+## Development
 
-The project includes several types of visualizations:
-1. **Salary Breakdown** - Shows the detailed breakdown of gross salary into net salary and various deductions
-2. **European Map** - Color-coded map showing net salary percentages across Europe
-3. **Comparison Chart** - Bar chart comparing the top countries by net salary percentage
+Use Node 22.12 or newer and run `npm ci`, then `npm run dev`. Run `npm test` to check the original observations and all 84,028 observations and interpolations at whole-euro steps. Run `npm run build` followed by `npm run test:ui` with Chrome installed to exercise the production output.
 
-## Technical Details
+After editing [main.blood](blood/main.blood), use Blood 0.0.26 and uvx on PATH or set BLOOD to the compiler executable. Run `npm run build:blood` to run Blood tests, extract the pure function from LLVM IR, and rebuild core.wasm and core.js with Zig and Binaryen. Commit both generated files. Normal builds use the committed outputs.
 
-- Built with Vite for optimal performance
-- Blood UI with Preact for component-based UI
-- D3.js and TopoJSON for the interactive European map
-- Recharts for responsive and interactive charts
+## Performance checks
 
-## Getting Started
-
-### Prerequisites
-
-- Node.js (v14 or higher)
-- npm (v6 or higher)
-
-### Installation
-
-1. Clone the repository
-2. Install dependencies:
-```bash
-npm install
-```
-
-### Development
-
-Run the development server:
-```bash
-npm run dev
-```
-
-### Building for Production
-
-Build the project for production:
-```bash
-npm run build
-```
-
-Preview the production build:
-```bash
-npm run preview
-```
-
-## Data Sources
-
-The current implementation uses sample data for demonstration purposes. In a production environment, this would be replaced with actual tax rates and calculations for each European country.
-
-## Disclaimer
-
-This visualization is for informational purposes only and may not reflect all tax situations. The calculations are simplified and may not account for all tax brackets, deductions, or special circumstances that might apply in each country.
+Run `npm run benchmark` after building, or `npm run benchmark -- path/to/previous/dist dist` for a comparison. Use production builds on the same machine. The script runs Chrome with local file responses and blocks external requests, including fonts. It reports separately gzipped first-party assets. The map timing starts at navigation and ends after the outlines and 30 markers are present and layout has been requested. Each slider sample averages 60 synthetic inputs with a microtask checkpoint and forced layout after 10 warmups. The script alternates builds and reports medians over 11 measured rounds after one warm-up round. Times exclude paint and do not represent network performance.
 
 ## License
 

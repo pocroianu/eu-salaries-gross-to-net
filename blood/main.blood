@@ -1,0 +1,23 @@
+namespace salary
+
+// Return cents multiplied by 1500 to retain all interpolation precision.
+fn weighted(low: u32, high: u32, offset: u32) -> u32 {
+    if low > 500000 || high > 500000 || offset > 1500 { return 0 }
+    low * (1500 - offset) + high * offset
+}
+
+pub fn main() fails { std.sys.IoError, std.Malformed, std.Overflow } {
+    provide { std.sys.Host } {
+        let args = std.os.args()
+        if args.len() == 3 {
+            let a = std.num.parse_u64(args[0])?.to_u32()
+            let b = std.num.parse_u64(args[1])?.to_u32()
+            let c = std.num.parse_u64(args[2])?.to_u32()
+            let x = weighted(a,b,c)
+            std.sys.Stdio.write_out("${x}")?
+        }
+    }
+}
+
+test "midpoint" { assert weighted(100000, 200000, 750) == 225000000 }
+test "upper endpoint" { assert weighted(100000, 200000, 1500) == 300000000 }
