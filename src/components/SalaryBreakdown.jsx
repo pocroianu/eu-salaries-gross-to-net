@@ -20,7 +20,7 @@ export default function SalaryBreakdown({ rows, country, onChange, average, comp
     </EmptyState> : <CardContent>
       <div className="net">
         Monthly net pay
-        <AnimatedNumber value={net} format={money} />
+        <AnimatedNumber instant value={net} format={money} />
         {gap === 0 ? 'At the EU average' : money(Math.abs(gap)) + (gap > 0 ? ' above' : ' below') + ' the EU average'}
       </div>
       <Separator />

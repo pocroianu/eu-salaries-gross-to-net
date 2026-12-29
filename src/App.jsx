@@ -13,7 +13,7 @@ import './App.css'
 
 function Stat({ label, value, context, format = money, tone }) {
   return <StatCard label={label} context={context} tone={tone}
-    value={value == null ? '—' : <AnimatedNumber value={value} format={format} />} />
+    value={value == null ? '—' : <AnimatedNumber instant value={value} format={format} />} />
 }
 
 export default function App() {

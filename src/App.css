@@ -32,7 +32,13 @@
 .rank > :nth-child(-n+3) { text-align: left }
 .rank > :first-child, .headings { color: var(--pui-muted); font-size: .8rem }
 .rank b { color: var(--pui-accent) }
-.rank:hover, .rank[aria-pressed=true] { background: var(--pui-tint) }
+@media (hover: hover) and (pointer: fine) {
+  button.rank:hover { background: var(--pui-tint) }
+}
+button.rank:active, .rank[aria-pressed=true] { background: var(--pui-tint) }
+.rank[aria-pressed=true] { box-shadow: inset 3px 0 var(--pui-accent) }
+button.rank:focus-visible { outline: 2px solid var(--pui-focus); outline-offset: -2px }
+.search:focus-within { border-color: var(--pui-focus) }
 .bar, .bar span { display: block; height: 7px; background: var(--pui-soft); border-radius: var(--pui-radius-pill) }
 .bar span { transform-origin: left; background: var(--pui-series-0) }
 @media (max-width: 900px) {
