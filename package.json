@@ -9,7 +9,7 @@
     "preview": "vite preview"
   },
   "dependencies": {
-    "@pocroianu/ui": "github:pocroianu/ui",
+    "@pocroianu/ui": "git+https://github.com/pocroianu/ui.git#36e1d34af96fe2c570aa482b79c29f77a14c3fbe",
     "d3": "^7.8.5",
     "react": "^18.2.0",
     "react-dom": "^18.2.0",
