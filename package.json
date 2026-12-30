@@ -13,7 +13,7 @@
     "benchmark": "node tests/benchmark.mjs"
   },
   "dependencies": {
-    "@pocroianu/blood-ui": "git+https://github.com/pocroianu/blood-ui.git#249c44341af3568fff0321b7e44d35acfe86630d",
+    "@pocroianu/blood-ui": "git+https://github.com/pocroianu/blood-ui.git#b93bc48c931eff662528db0366ba3fdfcb7ac9bb",
     "@pocroianu/ui": "git+https://github.com/pocroianu/ui.git#438607f00355c1fb1dcf999d0d1e9ec8c9d1c9aa",
     "d3": "^7.8.5",
     "topojson-client": "^3.1.0"
