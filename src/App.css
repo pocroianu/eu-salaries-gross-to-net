@@ -1,16 +1,42 @@
 /* Hallmark | Salary workbench | Map and country ledger */
 /* Keep the monthly figures aligned across views. */
-.workspace { padding-block: 2rem 3rem }
+.workspace { padding-block: 1.5rem 3rem }
 .intro, .explorer, .pair { display: grid; grid-template-columns: minmax(0, 1.65fr) minmax(360px, 1fr); gap: 1.25rem }
-.intro { align-items: center; margin-bottom: 1.75rem }
+.intro { align-items: center; margin-bottom: 1.25rem }
 .intro h1 { text-wrap: balance }
 .intro p { margin: .7rem 0 0; color: var(--pui-muted); font-size: 1rem }
+.intro .pui-slider-field {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(7.5rem, 36%);
+  align-items: center;
+  gap: .45rem .8rem;
+}
+.intro .pui-slider-head { flex-direction: column; gap: .2rem }
+.intro .pui-input-box { padding: .55rem .75rem; background: var(--pui-paper) }
+.intro .pui-input-box input { text-align: right }
+.intro .pui-range-wrap, .intro .pui-chips { grid-column: 1 / -1 }
 .intro .pui-chip { flex: 1 }
-.intro .pui-field-hint { display: inline-flex; gap: .4rem; align-items: center }
-.workspace .pui-strip { gap: 0; background: none; border-width: 0; border-radius: 0; box-shadow: none; margin-bottom: 1.25rem; padding-block: 1.1rem; border-block: 1px solid var(--pui-line); grid-template-columns: repeat(5, minmax(0, 1fr)) }
-.workspace .pui-stat-card { padding: 0 1.15rem; box-shadow: none }
+.intro .pui-field-hint { position: relative; display: inline-flex; gap: .4rem; align-items: center }
+.intro .pui-tip { position: static }
+.intro .pui-tip-content { left: 0; right: auto; transform-origin: 25% calc(100% + 8px) }
+.workspace .pui-strip { gap: .4rem 0; background: none; border-width: 0; border-radius: 0; box-shadow: none; margin-bottom: .85rem; padding-block: .95rem; border-block: 1px solid var(--pui-line); grid-template-columns: repeat(5, minmax(0, 1fr)) }
+.workspace .pui-stat-card { display: grid; grid-row: span 3; grid-template-rows: subgrid; padding: 0 1.15rem; box-shadow: none }
 .workspace .pui-stat-card:first-child { padding-left: 0 }
 .workspace .pui-stat-card + .pui-stat-card { border-left: 1px solid var(--pui-line) }
+.workspace button.pui-stat-card {
+  text-align: left;
+}
+.workspace button.pui-stat-card:focus-visible { outline: 2px solid var(--pui-focus); outline-offset: -2px }
+.workspace button.pui-stat-card .pui-stat-head::after {
+  content: "";
+  width: .38rem;
+  height: .38rem;
+  margin-right: .18rem;
+  transform: rotate(45deg);
+  border-right: 2px solid var(--pui-accent);
+  border-top: 2px solid var(--pui-accent);
+}
+.workspace .pui-stat-context { overflow-wrap: anywhere }
 .pair { grid-template-columns: repeat(2, minmax(0, 1fr)) }
 .difference { font-size: clamp(1.5rem, 3.4vw, 2.3rem); line-height: 1.1; margin: .6rem 0 1.3rem }
 .detail { height: 100%; display: flex; flex-direction: column }
@@ -31,8 +57,10 @@
 .rank > :first-child, .headings { color: var(--pui-muted); font-size: .8rem }
 .rank b { color: var(--pui-accent) }
 @media (hover: hover) and (pointer: fine) {
+  .workspace button.pui-stat-card:hover { background: var(--pui-tint) }
   button.rank:hover { background: var(--pui-tint) }
 }
+.workspace button.pui-stat-card:active { box-shadow: inset 0 0 0 2px var(--pui-accent) }
 button.rank:active, .rank[aria-pressed=true] { background: var(--pui-tint) }
 .rank[aria-pressed=true] { box-shadow: inset 3px 0 var(--pui-accent) }
 button.rank:focus-visible { outline: 2px solid var(--pui-focus); outline-offset: -2px }
@@ -45,9 +73,19 @@ button.rank:focus-visible { outline: 2px solid var(--pui-focus); outline-offset:
 }
 @media (max-width: 760px) {
   .intro, .pair { grid-template-columns: minmax(0, 1fr) }
-  .workspace .pui-strip { grid-template-columns: repeat(6, minmax(0, 1fr)); row-gap: 1rem }
+  .workspace .pui-strip { grid-template-columns: repeat(6, minmax(0, 1fr)); row-gap: .3rem }
   .workspace .pui-stat-card { grid-column: span 2 }
-  .workspace .pui-stat-card:nth-child(n+4) { grid-column: span 3 }
+  .workspace .pui-stat-card:nth-child(n+4) {
+    grid-column: span 3;
+    grid-row: auto;
+    grid-template-rows: auto auto;
+    margin-top: .55rem;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    gap: .1rem .25rem;
+  }
+  .workspace .pui-stat-card:nth-child(n+4) strong { grid-column: 2; grid-row: 1 / span 2; font-size: 1rem }
+  .workspace .pui-stat-card:last-child { padding-right: 0 }
   .workspace .pui-stat-card:nth-child(4) { border: 0; padding-left: 0 }
   .workspace .pui-stat-label { font-size: .75rem }
   .rank { grid-template-columns: 16px minmax(0, 1fr) 54px 49px 65px; padding: 12px 0; font-size: 12px; gap: 3px }
@@ -57,14 +95,18 @@ button.rank:focus-visible { outline: 2px solid var(--pui-focus); outline-offset:
 @media (max-width: 560px) {
   .rank[aria-pressed=true] { box-shadow: -4px 0 var(--pui-accent) }
   .pui-shell .pui-wrap { padding-inline: .85rem }
-  .workspace { padding-block: 1.5rem }
+  .workspace { padding-block: 1.15rem }
+  .intro { gap: 1rem; margin-bottom: 1rem }
+  .intro p { font-size: .9rem; margin-top: .5rem }
+  .pui-shell .pui-brand { font-size: .88rem; gap: .35rem }
+  .pui-shell .pui-brand img { width: 23px; height: 23px }
+  .pui-shell .pui-header-actions .pui-theme-option { padding-inline: .33rem }
+  .workspace .pui-stat-card { padding-inline: .45rem }
+  .workspace .pui-stat-card:nth-child(3) { padding-right: 0 }
   .method-label { display: none }
   .pui-shell .pui-header-inner, .pui-shell .pui-header-actions { gap: .25rem }
-  .pui-shell .pui-theme-option { padding-inline: .42rem }
   .pui-header-actions .pui-btn { padding: .45rem }
   .workspace .pui-card:not(.atlas) { padding: 1rem .75rem }
-  .workspace .pui-stat-head { min-height: 2.3rem; align-items: flex-start }
-  .workspace .pui-stat-card:nth-child(n+4) .pui-stat-head { min-height: auto }
   .workspace .pui-stat-value { font-size: 1.17rem }
   .workspace .pui-tab-trigger { flex: 1; padding-inline: .45rem }
   .tools .pui-segments { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); width: 100% }

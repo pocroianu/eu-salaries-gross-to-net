@@ -6,7 +6,7 @@ button, select, input { font: inherit; color: inherit; font-variant-numeric: tab
 select, button { cursor: pointer }
 a { color: var(--pui-accent); text-underline-offset: .2em }
 h1, h2, h3 { min-width: 0; overflow-wrap: break-word }
-h1, .difference { margin: 0; font: 700 clamp(2.4rem, 5.4vw, 4.4rem)/1 var(--pui-font-display); font-stretch: var(--pui-font-wide); letter-spacing: -.055em }
+h1, .difference { margin: 0; font: 700 clamp(2rem, 4.4vw, 3.45rem)/1.02 var(--pui-font-display); font-stretch: var(--pui-font-wide); letter-spacing: -.055em }
 .pui-root .pui-tab-trigger:focus-visible { outline-offset: -3px }
 dialog::backdrop { background: var(--pui-backdrop) }
 dialog.pui-dialog { color: var(--pui-ink); width: min(480px, 92%); max-height: 85dvh; overflow-y: auto }

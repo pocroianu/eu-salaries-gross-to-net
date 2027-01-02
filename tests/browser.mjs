@@ -54,8 +54,20 @@ await withBrowser(async (open) => {
     await p.getByRole('tab', { name: tab, exact: true }).click()
     assert.ok(await p.evaluate(() => document.body.scrollWidth <= innerWidth), tab)
   }
+  await p.getByRole('button', { name: /View Germany breakdown/ }).press('Enter')
+  await p.waitForSelector('#detail select:focus')
+  assert.equal(await p.locator('#detail select').inputValue(), 'Germany')
   await p.reload()
   assert.equal(await p.locator('.pui-root').getAttribute('data-theme'), 'dark')
+
+  for (const width of [320, 390, 768, 1280]) {
+    await p.setViewportSize({ width, height: 800 })
+    await p.locator('.pui-tip-trigger').focus()
+    const help = await p.locator('#help').boundingBox()
+    assert.ok(help.x >= 0 && help.x + help.width <= width, 'Salary help must fit at ' + width)
+    await p.keyboard.press('Escape')
+    await p.locator('#salary').focus()
+  }
 
   // Reads the engraving on the frame after a key press.
   const engraving = (page) =>

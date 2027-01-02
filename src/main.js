@@ -50,15 +50,24 @@ function inspect(name) {
 
 const stats = ['EU average net', 'Net pay', 'Effective tax rate', 'Lowest EU rate', 'Highest EU rate'].map(
   (label, i) => {
-    const card = document.createElement('div')
+    const shortcut = i === 1
+    const card = document.createElement(shortcut ? 'button' : 'div')
+    if (shortcut) {
+      card.type = 'button'
+      card.onclick = () => {
+        show('map')
+        reveal($('#detail select'))
+      }
+    }
     card.className = 'pui-stat-card'
     card.innerHTML =
-      '<div class="pui-stat-head"><span class="pui-stat-label"></span></div><strong class="pui-stat-value pui-nums"></strong><div class="pui-stat-context"></div>'
-    card.querySelector('span').textContent = label
+      '<span class="pui-stat-head"><span class="pui-stat-label"></span></span><strong class="pui-stat-value pui-nums"></strong><span class="pui-stat-context"></span>'
+    card.querySelector('.pui-stat-label').textContent = label
     const value = card.querySelector('strong')
-    value.dataset.puiTone = i === 1 ? 'accent' : 'default'
+    value.dataset.puiTone = shortcut ? 'accent' : 'default'
     $('.pui-strip').append(card)
     return (text, context) => {
+      if (shortcut) card.setAttribute('aria-label', 'View ' + context + ' breakdown, net pay ' + text)
       value.textContent = text
       card.lastChild.textContent = context
     }
