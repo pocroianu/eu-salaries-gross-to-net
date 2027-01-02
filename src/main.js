@@ -1,6 +1,7 @@
 import { snap, scale, switchControl } from '@pocroianu/blood-ui'
 import { bindSegments, bindTabs, bindTheme, bindTooltip } from '@pocroianu/ui/dom'
 import '@pocroianu/ui/styles.css'
+import '@pocroianu/blood-ui/controls.css'
 import './index.css'
 import './App.css'
 import { countries, money, percent, presets } from './utils/explorer'
